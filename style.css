@@ -5824,3 +5824,9 @@ main { overflow-x: clip; }
   .cv-template { width: 44px; height: 44px; }
 }
 
+
+.life-download svg { width: 15px; height: 15px; fill: currentColor; }
+.life-download--ghost { background: transparent; border: 1px solid rgba(236, 233, 223, 0.35); color: #ece9df; }
+.life-download--ghost:hover { background: rgba(236, 233, 223, 0.08); color: #fff; }
+.life-platforms { flex-basis: 100%; }
+

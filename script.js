@@ -617,9 +617,9 @@ if (terminal) {
     },
     download: (args) => {
       if ((args[0] || "life").toLowerCase() !== "life") return print("download: only life is packaged right now.", "t-accent");
-      print("Opening the latest release on GitHub…", "t-ok");
-      printLink("github.com/KekStahr/Life/releases/latest", "https://github.com/KekStahr/Life/releases/latest");
-      window.open("https://github.com/KekStahr/Life/releases/latest", "_blank", "noopener");
+      print("Life is on GitHub:", "t-ok");
+      printLink("Windows installer", "https://github.com/KekStahr/Kekstahr.github.io/releases/tag/v1.0");
+      printLink("Android APK", "https://github.com/KekStahr/Kekstahr.github.io/releases/tag/v1.0.0.0");
     },
     contact: () => closeAnd(() => window.hire()),
     dev: () => closeAnd(() => window.toggleDevView?.()),
