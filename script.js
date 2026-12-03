@@ -14,7 +14,6 @@ const CASE_STUDIES = {
     ],
     arch: [
       ["Flutter app", "Android and web from one codebase, map on OpenStreetMap"],
-      ["On the device", "X25519 key per member, HKDF-SHA256, AES-256-GCM"],
       ["Express 5 API", "JWT sessions, bcrypt, Helmet, rate limits"],
       ["PostgreSQL", "groups, ranks, pings; chat only as ciphertext"],
     ],
@@ -30,7 +29,6 @@ const CASE_STUDIES = {
     ],
     arch: [
       ["Flutter", "five tabs, a glass bottom bar with a sliding accent"],
-      ["fl_chart", "daily focus and finished-task charts"],
       ["On the device", "tasks, sessions, flames and colors stay local"],
       ["Gemini 2.5 Flash", "hourly lines, a coach that returns JSON, UI translation"],
     ],
@@ -40,10 +38,8 @@ const CASE_STUDIES = {
     stats: [["0.80", "match threshold"], ["60", "mouse steps per second"], ["50", "images per setup"], ["1", ".exe, nothing to install"]],
     gallery: [["Images/Agent_Picture.png", "The control window with three image slots", "window"]],
     arch: [
-      ["mss", "one screen grab per pass, shared by all images"],
-      ["OpenCV", "grayscale TM_CCOEFF_NORMED, cached templates"],
-      ["Mouse", "cubic Bézier, smoothstep easing, pydirectinput"],
-      ["Tkinter + pynput", "the window, setups as JSON, global hotkeys F7 to F10"],
+      ["Mouse", "a smooth, curved path with adjustable speed"],
+      ["Setups", "saved as JSON and loaded again when needed"],
     ],
   },
 };
@@ -52,15 +48,15 @@ const projectDetails = {
   "reso-jeanne-darc": {
     title: "Reşo Jeanne d’Arc",
     meta: "Mobile & web app · 2026",
-    description: "A group app for when you’re out together: a shared map, pings and an encrypted chat, organised in ranks so a bigger group stays manageable. Location sharing is off until each person turns it on, and only the latest position is kept.",
+    description: "For walks, meetups and plans that change along the way: Reşo gives a group a shared map, quick pings and private chat. Location sharing is always a choice, and only the latest position is kept.",
     features: [
       "Invite codes, which the General can rotate at any time",
       "Ranks: General, Officers with their own squads, Soldiers",
-      "A live map on OpenStreetMap, sharing only if you choose to",
+      "A live map, with location sharing only when you choose",
       "Pings: Meetup, Help needed, Caution, Safe arrival, Regroup",
       "Send a ping to everyone, one Officer, all Officers or one squad",
       "Global, briefing and officers’ channels plus direct messages",
-      "Messages encrypted on the device: X25519, HKDF, AES-256-GCM",
+      "Messages are encrypted on your phone before they’re sent",
       "Random names that are unique within each group",
     ],
     webUrl: "https://rescho-o4ry.onrender.com/",
@@ -70,16 +66,16 @@ const projectDetails = {
   "reso-motivation": {
     title: "Reşo Motivation",
     meta: "Android app · 2026 · Pre-release",
-    description: "Tasks, focus and habits in one app, in orange and black. Everything stays on your phone. It’s a pre-release, so it keeps changing.",
+    description: "A place for your to-dos, focus sessions and the habits you’re building. Your work stays on your phone, and the app is still growing as a pre-release.",
     features: [
       "Tasks with priority 1 to 5, a due time, daily deadline and place",
       "Check off on the home screen, swipe left to delete",
       "A named focus timer with optional breaks and a daily goal",
-      "Week and month charts for focus time and finished tasks",
+      "Week and month views of focus time and completed tasks",
       "Calendar: three month sizes, week and day view in 30, 60 or 120-minute steps",
-      "Flames for habits that grow for ten days and reset when you skip",
+      "A flame for each habit, growing over ten days and starting over if you miss a day",
       "Every color adjustable by HEX or color picker",
-      "With your own Gemini key: hourly lines, a coach that can add tasks, and translation into any language",
+      "With your own Gemini key, the coach can offer prompts, add tasks and translate the app",
     ],
     downloadUrl: "https://github.com/KekStahr/Kekstahr.github.io/releases/tag/version1.0",
     downloadLabel: "Download for Android",
@@ -87,15 +83,15 @@ const projectDetails = {
   "reso-agent-clicker": {
     title: "Reşo Agent Clicker",
     meta: "Windows desktop software · 2026",
-    description: "A Windows tool that finds images on your screen and clicks them for you, with a mouse that moves like a hand instead of jumping. Ships as a single .exe, nothing to install.",
+    description: "A small Windows helper that looks for images on your screen and clicks them for you. It can wait for an image to appear, and the cursor moves along a smooth path rather than jumping. It comes as a single .exe.",
     features: [
       "Up to 50 images per setup, each with its own preview card",
       "Per image: Click – Single, Click – Double or Click – Multiple",
-      "Wait for Image: re-checks every 80 ms until it shows up",
+      "Wait for Image: checks again every 80 ms until it appears",
       "Mouse speed in seconds per move, click speed in s and ms",
       "Start [F7], Stop [F8], rebind any hotkey with one key press",
       "A separate AutoClicker at the cursor: Start [F9], Stop [F10]",
-      "Setups saved as JSON, loaded again with one click",
+      "Save a setup and bring it back with one click",
       "One .exe built with PyInstaller, nothing to install",
     ],
     downloadUrl: "https://github.com/KekStahr/Kekstahr.github.io/releases/tag/ver1.0",
@@ -103,11 +99,11 @@ const projectDetails = {
   },
 };
 
-document.querySelectorAll(".project-card .project-info h3, .showcase-copy h3").forEach((heading) => {
+document.querySelectorAll(".project-card .project-info h3, .showcase-copy h3, .life-copy h3").forEach((heading) => {
   const title = heading.textContent.trim();
   const letterStagger = 42;
   const letterDuration = 320;
-  heading.closest(".project-card, .showcase")?.style.setProperty(
+  heading.closest(".project-card, .showcase, .life-feature")?.style.setProperty(
     "--title-animation-time",
     `${(title.length - 1) * letterStagger + letterDuration}ms`,
   );
@@ -410,15 +406,20 @@ if (contactCatStage) {
 const CLIENT_SITE = { url: "https://scholz-hausgeraeteservice.de/", live: true };
 
 const clientLink = document.querySelector("[data-client-link]");
+const clientStatus = document.querySelector(".client-status");
+if (clientStatus) {
+  clientStatus.classList.toggle("is-live", CLIENT_SITE.live);
+  clientStatus.lastChild.textContent = CLIENT_SITE.live
+    ? " Live · new version rolling out"
+    : " Launching soon";
+}
+
 if (clientLink && CLIENT_SITE.live) {
   clientLink.href = CLIENT_SITE.url;
   clientLink.target = "_blank";
   clientLink.rel = "noopener noreferrer";
   clientLink.setAttribute("aria-disabled", "false");
   clientLink.removeAttribute("tabindex");
-  const status = document.querySelector(".client-status");
-  status?.classList.add("is-live");
-  if (status) status.lastChild.textContent = " Live · new version rolling out";
 }
 
 /* ---------- Life recordings: only play while on screen ---------- */
@@ -1242,5 +1243,5 @@ if (!window.matchMedia("(hover: hover)").matches) {
       setTimeout(() => entry.target.classList.remove("is-scripted"), 2600);
     }
   }, { threshold: 0.6 });
-  document.querySelectorAll(".showcase").forEach((el) => seen.observe(el));
+  document.querySelectorAll(".showcase, .life-feature").forEach((el) => seen.observe(el));
 }

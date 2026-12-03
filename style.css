@@ -3513,6 +3513,7 @@ p {
 /* ============ Life: featured release ============ */
 
 .life-feature {
+  --script-color: #a9c27c;
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 0.66fr) minmax(0, 1.34fr);
@@ -4217,18 +4218,6 @@ html.is-night :is(.life-feature video, .client-shot img) { filter: none; }
   font-size: 14px;
   line-height: 1.72;
 }
-
-.inside-code {
-  margin: 18px 0 0;
-  padding: 14px 16px;
-  overflow-x: auto;
-  border-radius: 12px;
-  background: #1c2119;
-  color: #dcd9cd;
-  font: 12px/1.65 ui-monospace, "Cascadia Code", Consolas, monospace;
-}
-
-.inside-code .c { color: #7f8572; }
 
 .inside-facts {
   display: grid;
@@ -5030,136 +5019,6 @@ main { overflow-x: clip; }
 
 .showcase-stage { position: relative; min-width: 0; }
 
-.demo-note { margin: 14px 2px 0; color: #8d927f; font-size: 11.5px; line-height: 1.55; }
-
-/* ---- crypto demo (Jeanne d'Arc: gold on night) ---- */
-
-.crypto-demo {
-  padding: 22px;
-  border-radius: 24px;
-  background:
-    radial-gradient(ellipse at 15% 0%, rgba(216, 184, 106, 0.16), transparent 60%),
-    #171b14;
-  color: #dcd9cd;
-  box-shadow: 0 30px 60px rgba(35, 40, 33, 0.22);
-}
-
-.crypto-compose label { display: block; margin-bottom: 8px; color: #d8b86a; font-size: 12px; font-weight: 600; }
-.crypto-row { display: flex; gap: 8px; }
-
-.crypto-row input {
-  flex: 1;
-  min-width: 0;
-  padding: 12px 14px;
-  border: 1px solid rgba(216, 184, 106, 0.25);
-  border-radius: 12px;
-  background: rgba(0, 0, 0, 0.3);
-  color: #fff;
-  font: 14px var(--sans);
-}
-
-.crypto-row button {
-  padding: 0 16px;
-  border: 0;
-  border-radius: 12px;
-  background: #d8b86a;
-  color: #1c1a12;
-  font: 700 13px var(--sans);
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.crypto-row button:disabled { opacity: 0.55; cursor: progress; }
-
-.crypto-flow {
-  display: grid;
-  grid-template-columns: 0.7fr 1.6fr 1fr;
-  gap: 12px;
-  align-items: stretch;
-  margin-top: 18px;
-}
-
-.crypto-node {
-  display: grid;
-  align-content: start;
-  gap: 2px;
-  padding: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.04);
-  transition: border-color 300ms ease, background 300ms ease;
-}
-
-.crypto-node b { color: #fff; font-size: 13px; }
-.crypto-node span { color: #8d927f; font-size: 11px; }
-.crypto-node p { margin: 6px 0 0; color: #b9bcae; font-size: 12px; line-height: 1.4; word-break: break-word; }
-.crypto-sender { align-self: center; }
-
-.crypto-recipients { display: grid; gap: 8px; }
-.crypto-node.is-open { border-color: rgba(169, 194, 124, 0.6); background: rgba(169, 194, 124, 0.1); }
-.crypto-node.is-open p { color: #e6efd6; }
-.crypto-node.is-rejected { border-color: rgba(255, 138, 107, 0.7); background: rgba(255, 138, 107, 0.1); }
-.crypto-node.is-rejected p { color: #ff8a6b; font-weight: 700; }
-.crypto-node.is-outsider { opacity: 0.55; }
-
-.crypto-server {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: 8px;
-  padding: 12px;
-  border: 1px dashed rgba(216, 184, 106, 0.35);
-  border-radius: 14px;
-  transition: border-color 300ms ease, box-shadow 300ms ease;
-}
-
-.crypto-server-head { display: flex; justify-content: space-between; align-items: baseline; }
-.crypto-server-head b { color: #fff; font-size: 13px; }
-.crypto-server-head span { color: #8d927f; font-size: 11px; }
-
-.crypto-server pre {
-  min-height: 150px;
-  margin: 0;
-  overflow: hidden;
-  color: #d8b86a;
-  font: 10.5px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace;
-  white-space: pre-wrap;
-  word-break: break-all;
-}
-
-.crypto-demo.is-sending .crypto-server { border-color: #d8b86a; box-shadow: 0 0 0 4px rgba(216, 184, 106, 0.1); }
-.crypto-demo.is-tampered .crypto-server { border-color: #ff8a6b; }
-
-.crypto-tamper {
-  justify-self: start;
-  padding: 6px 10px;
-  border: 1px solid rgba(255, 138, 107, 0.4);
-  border-radius: 8px;
-  background: transparent;
-  color: #ffb39c;
-  font: 600 11px var(--sans);
-  cursor: pointer;
-}
-
-.crypto-tamper:disabled { opacity: 0.35; cursor: not-allowed; }
-
-.crypto-steps {
-  display: grid;
-  gap: 4px;
-  min-height: 92px;
-  margin: 14px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.crypto-steps li { color: #c5c9b8; animation: terminal-in 260ms ease both; }
-.crypto-steps li.is-dim { color: #8d927f; }
-.crypto-steps li.is-ok { color: #a9c27c; }
-.crypto-steps li.is-bad { color: #ff8a6b; }
-.crypto-steps code { color: #d8b86a; font-size: 11px; }
-.crypto-demo .demo-note { color: #7f8572; }
-
 /* ---- flame demo (Motivation: orange on black, like the app) ---- */
 
 .flame-stage { display: grid; grid-template-columns: 1fr; }
@@ -5374,10 +5233,6 @@ main { overflow-x: clip; }
 }
 
 @media (max-width: 620px) {
-  .crypto-flow { grid-template-columns: 1fr; }
-  .crypto-server pre { min-height: 0; max-height: 160px; }
-  .crypto-row { flex-direction: column; }
-  .crypto-row button { padding: 12px; }
   .flame-card { position: relative; right: auto; bottom: auto; width: 100%; margin-top: -40px; }
   .cv-run { margin-left: 0; width: 100%; }
 }
@@ -5427,18 +5282,12 @@ main { overflow-x: clip; }
   transition: background 120ms linear;
 }
 
-/* the orange script title, now on the project showcases too */
-.showcase-copy h3 { position: relative; }
-.showcase:hover .project-letter > span,
-.showcase.is-scripted .project-letter > span,
-.showcase:focus-within .project-letter > span { transition-delay: var(--enter-delay); }
-.showcase:hover .project-letter-normal,
-.showcase.is-scripted .project-letter-normal,
-.showcase:focus-within .project-letter-normal { opacity: 0; clip-path: inset(0 0 0 100%); }
-.showcase:hover .project-letter-script,
-.showcase.is-scripted .project-letter-script,
-.showcase:focus-within .project-letter-script { opacity: 1; clip-path: inset(0 0 0 0); }
-.showcase .project-letter-script { color: var(--script-color, #d87941); }
+/* the script title follows each project's color palette */
+.showcase-copy h3, .life-copy h3 { position: relative; }
+:is(.showcase, .life-feature):is(:hover, .is-scripted, :focus-within) .project-letter > span { transition-delay: var(--enter-delay); }
+:is(.showcase, .life-feature):is(:hover, .is-scripted, :focus-within) .project-letter-normal { opacity: 0; clip-path: inset(0 0 0 100%); }
+:is(.showcase, .life-feature):is(:hover, .is-scripted, :focus-within) .project-letter-script { opacity: 1; clip-path: inset(0 0 0 0); }
+:is(.showcase, .life-feature) .project-letter-script { color: var(--script-color, #d87941); }
 
 /* ================= art direction: every project in its own colors ================= */
 
@@ -5567,28 +5416,6 @@ main { overflow-x: clip; }
 
 .focus-coach b { display: block; color: #ff9a55; font-size: 10.5px; }
 
-/* ---- robot vs hand ---- */
-
-.motion-duel { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(35, 39, 32, 0.08); }
-.duel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
-.duel-head p { margin: 0; color: #4d5148; font-size: 12.5px; }
-.duel-head b { color: var(--ink); }
-
-.duel-replay {
-  padding: 6px 12px;
-  border: 1px solid rgba(35, 39, 32, 0.15);
-  border-radius: 99px;
-  background: #fff;
-  font: 600 11.5px var(--sans);
-  cursor: pointer;
-}
-
-.duel-canvas { display: block; width: 100%; height: auto; border-radius: 12px; }
-.duel-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 11px; color: #6b6f65; }
-.duel-legend span::before { display: inline-block; width: 14px; height: 3px; margin-right: 6px; border-radius: 2px; vertical-align: middle; content: ""; }
-.duel-legend .is-robot::before { background: #8a8a8a; }
-.duel-legend .is-hand::before { background: #c96d4f; }
-
 @media (max-width: 620px) {
   .focus-card { position: relative; left: auto; top: auto; width: 100%; margin: 14px 0 0; }
   .showcase { padding: 24px 18px; border-radius: 24px; }
@@ -5673,8 +5500,6 @@ main { overflow-x: clip; }
 .feed-new { margin-left: 6px; padding: 1px 6px; border-radius: 5px; background: rgba(155, 227, 192, 0.15); color: #9BE3C0; font-size: 9.5px; font-weight: 700; }
 .feed-bar { display: block; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); }
 .feed-bar i { display: block; height: 100%; border-radius: 2px; background: #9BE3C0; transition: width 300ms ease; }
-
-#reso-jeanne-darc .crypto-demo { background: #0A1018; border: 1px solid rgba(155, 227, 192, 0.12); box-shadow: none; }
 
 /* the motivation flame now uses the app's own colors and speeds up with the streak */
 .flame-outer, .flame-inner { animation-duration: calc((1150ms - var(--flame) * 55ms) * 2); }
@@ -5820,7 +5645,7 @@ main { overflow-x: clip; }
 
 /* touch: every control at least 44px */
 @media (pointer: coarse) {
-  .map-pings button, .map-audience button, .map-send, .duel-replay, .flame-preview { min-height: 44px; }
+  .map-pings button, .map-audience button, .map-send, .flame-preview { min-height: 44px; }
   .cv-template { width: 44px; height: 44px; }
 }
 

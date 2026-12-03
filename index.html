@@ -402,21 +402,19 @@
           <div class="life-copy">
             <p class="life-badge"><span class="status-dot" aria-hidden="true"></span> Latest release · v1.0</p>
             <h3 id="life-title">Life</h3>
-            <p class="life-lead">A quiet companion for people finding their way out of an addiction.</p>
+            <p class="life-lead">A faithful companion for all those finding their way back to themselves, out of addiction.</p>
             <p>
-              Life counts every hour you’ve stayed free. When a craving hits, one tap opens a help window
-              with a breathing exercise and a timer for the wave, because most urges fade after 15 to 30
-              minutes if you can just get through them.
+              Second by second, Life counts the moments in which you were stronger than the craving. With every calm breath and every moment endured, what freedom gives you becomes clearer: 
+              gifted lifetime, new possibilities, and a wallet that breathes for your dreams again. Not loud, not judgmental, simply there. To make your life worth living again.
             </p>
             <ul class="life-hearts">
-              <li><strong>Its own AI, on the device.</strong> It learns when your hard moments come and checks in before they do. Nothing personal leaves the phone.</li>
-              <li><strong>A community that always answers.</strong> Anonymous group rooms, and a crisis chat that keeps asking the next trusted person until someone is there.</li>
-              <li><strong>Statistics that mean something.</strong> Waves you sat out, money and hours won back, and the times of week that are hardest for you.</li>
+              <li><strong>A heads-up when things tend to get hard.</strong> Life looks for patterns in your routine and can check in before a difficult stretch. That learning stays on your device.</li>
+              <li><strong>People to turn to.</strong> Find anonymous group rooms or start a crisis chat, which reaches out to available community members in turn.</li>
+              <li><strong>A clearer picture of your progress.</strong> See the time and money you’ve reclaimed, and notice when the week tends to feel hardest.</li>
             </ul>
             <dl class="life-specs">
               <div><dt>Runs on</dt><dd>Windows &amp; Android, from one codebase</dd></div>
               <div><dt>Built with</dt><dd>Electron, Capacitor, FastAPI on Render</dd></div>
-              <div><dt>Early warning</dt><dd>A small statistical model that runs on the device</dd></div>
               <div><dt>Languages</dt><dd>11, from German to Japanese</dd></div>
               <div><dt>Privacy</dt><dd>Your data stays on your device, encrypted on Windows</dd></div>
             </dl>
@@ -424,7 +422,6 @@
               <a class="life-download" href="https://github.com/KekStahr/Life/releases/latest" target="_blank" rel="noopener noreferrer">
                 Download Life <span aria-hidden="true">↓</span>
               </a>
-              <span class="life-platforms">Windows installer &amp; Android APK on GitHub</span>
             </div>
           </div>
           <div class="life-stage" aria-label="Screen recordings of Life">
@@ -459,11 +456,6 @@
                 sane starting values keeps a few odd days from turning it upside down. What it suggests is picked
                 by a UCB bandit, so whatever helped you before comes first.
               </p>
-              <pre class="inside-code" aria-label="Excerpt from Life's learning step"><code><span class="c">// ai.js · one learning step per snapshot</span>
-error = y - predict(x, w)
-weight = y ? 3 : 1  <span class="c">// hard moments are rare</span>
-w[k] += rate * (weight * error * x[k]
-               - pull * (w[k] - PRIOR[k]))</code></pre>
             </div>
 
             <div class="model-lab" aria-label="Try Life's risk model">
@@ -556,22 +548,22 @@ w[k] += rate * (weight * error * x[k]
         <article class="showcase project-card--olive" id="reso-jeanne-darc" data-project="reso-jeanne-darc">
           <div class="showcase-copy">
             <p class="showcase-kicker">Group coordination · Android &amp; web · 2026</p>
-            <h3>Reşo Jeanne d’Arc</h3>
+            <h3>Reeşşoo JJeeaannnnee dd’’AArrcc</h3>
             <p class="showcase-lead">Keeps a group together when it’s out and about.</p>
             <p>
               Everyone on one map, but only if they choose to share. One tap sends a ping to the others:
               meetup, help needed, caution, safe arrival or regroup. Everyone who got it taps to acknowledge.
             </p>
             <p>
-              Groups have ranks. The General opens a group and hands out an invite code, Officers lead their own
-              squads, Soldiers join one. A ping can go to everyone, to one Officer, to all Officers or to a single
-              squad. Every new member gets a random name that’s unique within the group.
+              Groups have ranks. The General opens a group and hands out an invite code, Officers lead their
+              own squads, Soldiers join one. A ping can go to everyone, to one Officer, to all Officers or to
+              a single squad. Every new member gets a random name that’s unique within the group.
             </p>
             <p>
               Every chat message is locked on the phone before it leaves it, so the server only ever stores
               ciphertext. Type something on the right and watch it happen.
             </p>
-            <ul class="project-stack" aria-label="Built with"><li>Flutter</li><li>Express 5</li><li>PostgreSQL</li><li>X25519 · AES-GCM</li><li>OpenStreetMap</li></ul>
+            <ul class="project-stack" aria-label="Built with"><li>Flutter</li><li>Express 5</li><li>PostgreSQL</li><li>OpenStreetMap</li></ul>
             <div class="showcase-actions">
               <a class="showcase-btn" href="https://rescho-o4ry.onrender.com/" target="_blank" rel="noopener noreferrer">Open the web app <span aria-hidden="true">↗</span></a>
               <button class="showcase-link" type="button" data-open-project>Download &amp; terms</button>
@@ -604,30 +596,6 @@ w[k] += rate * (weight * error * x[k]
             </div>
             <ol class="map-feed" aria-live="polite"><li class="map-hint">Tap the map to choose where, then send a ping.</li></ol>
           </div>
-          <div class="crypto-demo" aria-label="Live demo: end-to-end encryption">
-            <form class="crypto-compose">
-              <label for="crypto-text">Message to your squad</label>
-              <div class="crypto-row">
-                <input id="crypto-text" type="text" maxlength="80" value="Meet at the fountain at 8" autocomplete="off" />
-                <button type="submit">Encrypt &amp; send</button>
-              </div>
-            </form>
-            <div class="crypto-flow">
-              <div class="crypto-node crypto-sender"><b>Falcon</b><span>General · you</span></div>
-              <div class="crypto-server">
-                <div class="crypto-server-head"><b>Server</b><span>stores only this</span></div>
-                <pre data-cipher>{ "recipients": … }</pre>
-                <button class="crypto-tamper" type="button" disabled>Let the server tamper with it</button>
-              </div>
-              <div class="crypto-recipients">
-                <div class="crypto-node" data-member="mara"><b>Viper</b><span>Officer</span><p data-plain>waiting …</p></div>
-                <div class="crypto-node" data-member="tobi"><b>Echo</b><span>Soldier</span><p data-plain>waiting …</p></div>
-                <div class="crypto-node is-outsider" data-member="eve"><b>Not in the squad</b><span>no envelope</span><p data-plain>nothing to read</p></div>
-              </div>
-            </div>
-            <ol class="crypto-steps" aria-live="polite"></ol>
-            <p class="demo-note">Real cryptography, running in your browser: a fresh X25519 key per recipient, HKDF-SHA256, AES-256-GCM with the group context as authenticated data. The same scheme as the app.</p>
-          </div>
           </div>
         </article>
 
@@ -635,20 +603,20 @@ w[k] += rate * (weight * error * x[k]
           <div class="showcase-copy">
             <p class="showcase-kicker">Focus &amp; habits · Android · Pre-release</p>
             <h3>Reşo Motivation</h3>
-            <p class="showcase-lead">A to-do list that grows a flame.</p>
+            <p class="showcase-lead">A little structure for the habits you want to keep.</p>
             <p>
-              Tasks with priorities from 1 to 5, deadlines and an optional place. A focus timer that names each
-              session and logs it in a daily chart. A calendar with month, week and day views, down to half-hour steps.
+              Make a task, set a deadline, then give yourself a focused stretch to work on it. The calendar
+              and simple charts help you look back without turning the day into a spreadsheet.
             </p>
             <p>
-              And flames: one per habit, like reading or training. Every day you keep it, it burns a little brighter,
-              up to ten days. Miss one and it starts over. Your own flame is right here, and it remembers you.
+              Each habit gets its own little flame. Keep showing up and it grows over ten days; miss a day
+              and it starts again. It’s a gentle reminder, not a scorecard.
             </p>
             <p>
-              With your own Gemini key, a coach writes you a new line every hour, adds tasks when you ask, and can
-              translate the whole app into any language you name.
+              If you add your own Gemini key, the coach can offer a fresh line, help add tasks, or translate
+              the app into another language.
             </p>
-            <ul class="project-stack" aria-label="Built with"><li>Flutter</li><li>Dart</li><li>fl_chart</li><li>Gemini API</li><li>on-device storage</li></ul>
+            <ul class="project-stack" aria-label="Built with"><li>Flutter</li><li>Dart</li><li>Gemini API</li><li>on-device storage</li></ul>
             <div class="showcase-actions">
               <a class="showcase-btn" href="https://github.com/KekStahr/Kekstahr.github.io/releases/tag/version1.0" target="_blank" rel="noopener noreferrer">Download for Android <span aria-hidden="true">↓</span></a>
               <button class="showcase-link" type="button" data-open-project>All features</button>
@@ -698,21 +666,21 @@ w[k] += rate * (weight * error * x[k]
           <div class="showcase-copy">
             <p class="showcase-kicker">Desktop automation · Windows · 2026</p>
             <h3>Reşo Agent Clicker</h3>
-            <p class="showcase-lead">It watches the screen and clicks for you.</p>
+            <p class="showcase-lead">A small Windows helper that finds things on screen and clicks them.</p>
             <p>
-              Show it a few small screenshots, like a button or an icon. It grabs the screen, looks for each one and,
-              when it finds it, moves the mouse there and clicks: once, twice or again and again. It can also wait
-              until something shows up first.
+              Give it a picture of a button or icon. Agent Clicker takes a screenshot, looks for a close match
+              and clicks when it finds one. You can choose a single, double or repeated click, or ask it to wait
+              until the picture appears.
             </p>
             <p>
-              The mouse doesn’t teleport. It speeds up and slows down along a smooth path, the way a hand
-              would. Global hotkeys start and stop it from anywhere, and every setup can be saved and loaded.
+              The cursor follows a short, curved path instead of jumping straight there. Save a setup for next
+              time, and use keyboard shortcuts to start or stop it while you’re in another window.
             </p>
             <p>
-              Under the hood: one grayscale screen grab per pass, OpenCV template matching with normalized
-              cross-correlation, and a match only counts above 0.80. The screen on the right runs the same math.
+              Behind the scenes, it compares grey-scale screenshots with your sample images and only clicks
+              when the match is close enough. The demo beside this text uses the same approach.
             </p>
-            <ul class="project-stack" aria-label="Built with"><li>Python</li><li>OpenCV</li><li>NumPy</li><li>mss</li><li>pynput</li><li>Tkinter</li></ul>
+            <ul class="project-stack" aria-label="Built with"><li>Python</li></ul>
             <div class="showcase-actions">
               <a class="showcase-btn" href="https://github.com/KekStahr/Kekstahr.github.io/releases/tag/ver1.0" target="_blank" rel="noopener noreferrer">Download for Windows <span aria-hidden="true">↓</span></a>
               <button class="showcase-link" type="button" data-open-project>All features</button>
@@ -733,17 +701,6 @@ w[k] += rate * (weight * error * x[k]
             </div>
             <p class="cv-readout" aria-live="polite">Pick an icon above, or click anything on the screen to teach it a new one.</p>
 
-            <div class="motion-duel" aria-label="Robot cursor versus Agent Clicker cursor">
-              <div class="duel-head">
-                <p><b>Robot vs. hand</b> How the mouse gets there.</p>
-                <button class="duel-replay" type="button">Replay</button>
-              </div>
-              <canvas class="duel-canvas" width="640" height="200" aria-hidden="true"></canvas>
-              <div class="duel-legend">
-                <span class="is-robot">constant speed, straight line</span>
-                <span class="is-hand">Agent Clicker: smoothstep easing on a cubic Bézier, 60 steps/s (bend ×40 to make it visible)</span>
-              </div>
-            </div>
           </div>
         </article>
 
@@ -801,15 +758,15 @@ w[k] += rate * (weight * error * x[k]
             <img src="Images/Client/scholz-home.jpg" alt="Homepage of the Scholz &amp; Partner website: “Reparieren statt wegwerfen” next to a colourful appliance wheel" loading="lazy" />
           </a>
           <div class="client-copy">
-            <p class="client-status"><span aria-hidden="true"></span> Launching soon</p>
+            <p class="client-status is-live"><span aria-hidden="true"></span>Live · new version rolling out</p>
             <h3>Scholz &amp; Partner</h3>
             <p>
-              A new website for an appliance repair shop in Cologne-Porz that has been fixing washing machines
-              since 1995. Customers can request a repair in two clicks or browse used and new devices in the shop.
+              A fresh website for a Cologne-Porz repair shop that’s been fixing washing machines since 1995.
+              Customers can request a repair quickly or browse new and second-hand appliances.
             </p>
             <p>
-              Behind it sits a small admin area where the shop adds its own products, with a two-step login
-              and plain PHP, so it runs on any ordinary web hosting without a database.
+              The team can add products through a straightforward admin area. It runs on regular web hosting,
+              with no database to look after.
             </p>
             <ul class="client-tags" aria-label="What I did">
               <li>Design</li><li>Frontend</li><li>PHP backend</li><li>Admin panel</li>
